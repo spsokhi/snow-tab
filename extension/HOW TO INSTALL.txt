@@ -1,0 +1,31 @@
+SNOW TAB
+Works on a computer in Chrome, Brave and Edge.
+
+INSTALL
+1. Unzip the file. Put the "snow-tab" folder somewhere it can stay,
+   for example Documents. If you delete or move it, the extension stops.
+2. Open the extensions page:
+     Chrome   chrome://extensions
+     Brave    brave://extensions
+     Edge     edge://extensions
+3. Turn on "Developer mode".
+4. Click "Load unpacked" and choose the "snow-tab" folder.
+5. Open a new tab. If the browser asks about the new tab page,
+   choose to keep the change.
+
+USE
+- Type in the box and press Enter to search Google.
+  A web address such as example.com opens directly.
+- Press the snow on the box to scoop a ball. Drag it to make it grow.
+  Drop three on top of each other for a snowman.
+- "Sky" changes between automatic, dawn, day, dusk and night.
+- "+" adds or removes shortcuts.
+
+PRIVACY
+It asks for no permissions and collects nothing. Your shortcuts and your
+snowmen are saved only in your own browser. Searches go to Google.
+
+REMOVE
+Open the extensions page and click "Remove".
+
+Fonts: Fredoka and Nunito, under the SIL Open Font License (see "fonts").

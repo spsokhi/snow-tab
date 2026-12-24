@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snowy Search</title>
+  <meta name="claude:search" content="A Google search page in a snowfall. Snow piles up on the search box and can be scooped, rolled into balls, thrown and stacked into a snowman. Has day and night colors. Made in India by Sukhi.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Far snow is drawn behind the page, near snow and snowmen in front. -->
+  <canvas id="snow-back" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between day and night">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+    </button>
+    <button class="icon-btn" id="snow-toggle" type="button" aria-pressed="true" aria-label="Falling snow">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8M9.5 4 12 6.5 14.5 4M9.5 20l2.5-2.5 2.5 2.5M3.6 10.4 7 9.1l-.6-3.6M20.4 13.6 17 14.9l.6 3.6M20.4 10.4 17 9.1l.6-3.6M3.6 13.6 7 14.9l-.6 3.6"/></svg>
+    </button>
+  </header>
+
+  <main class="stage">
+    <h1 id="greeting">Good evening</h1>
+
+    <!-- Snow settles on every element that has data-snow. -->
+    <form class="prompt" id="prompt" data-snow>
+      <label class="sr-only" for="message">Search Google or type a web address</label>
+      <textarea id="message" rows="2" placeholder="Search Google or type a web address" enterkeyhint="search" autocapitalize="off" spellcheck="false"></textarea>
+      <div class="prompt-row">
+        <button class="send" type="submit" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15.200 15.200 4.800 4.800"/></svg>
+        </button>
+      </div>
+    </form>
+
+    <p class="hint">
+      Press the snow to scoop a ball, roll it to grow, stack three.
+      <button type="button" id="build">Build one for me</button>
+    </p>
+  </main>
+
+  <footer class="credit">Made with <span role="img" aria-label="love">❤️</span> in India by Sukhi</footer>
+
+  <canvas id="snow-front" aria-hidden="true"></canvas>
+
+  <script src="snow.js"></script>
+</body>
+</html>

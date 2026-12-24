@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>New Tab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- The view, back to front -->
+  <div class="scene" aria-hidden="true">
+    <canvas id="sky"></canvas>
+    <canvas id="aurora"></canvas>
+    <canvas id="far"></canvas>
+    <canvas id="near"></canvas>
+    <canvas id="snow-back"></canvas>
+  </div>
+
+  <header class="bar">
+    <p class="hint" id="hint">Press the snow on the search box, roll a ball, stack three.</p>
+    <div class="tools">
+      <button type="button" id="build">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="16" r="5.2"/><circle cx="12" cy="7.6" r="3.4"/><path d="M7 14 3.5 11.5M17 14l3.5-2.5"/></svg>
+        <span>Snowman</span>
+      </button>
+      <button type="button" id="sky-toggle">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        <span id="sky-name">Sky: auto</span>
+      </button>
+      <button type="button" id="snow-toggle" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8M9.5 4 12 6.5 14.5 4M9.5 20l2.5-2.5 2.5 2.5M3.6 10.4 7 9.1l-.6-3.6M20.4 13.6 17 14.9l.6 3.6M20.4 10.4 17 9.1l.6-3.6M3.6 13.6 7 14.9l-.6 3.6"/></svg>
+        <span>Snow</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <h1 id="clock">12:00</h1>
+    <p class="date"><span id="hello"></span><span id="day"></span></p>
+
+    <!-- Snow settles on every element that has data-snow. The number is the depth. -->
+    <form class="search" id="search" role="search" data-snow="27">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <label class="sr-only" for="q">Search Google or type a web address</label>
+      <input id="q" type="text" placeholder="Search Google" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" autofocus>
+      <button type="submit">Search</button>
+    </form>
+
+    <nav class="links" id="links" aria-label="Shortcuts"></nav>
+  </main>
+
+  <footer class="credit">Made with <span role="img" aria-label="love">❤️</span> in India by Sukhi</footer>
+
+  <canvas id="snow-front" aria-hidden="true"></canvas>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <h2 id="editor-title">Shortcuts</h2>
+    <ul id="editor-list"></ul>
+    <form id="editor-form">
+      <label>Name <input id="new-name" type="text" maxlength="18" required></label>
+      <label>Web address <input id="new-url" type="text" placeholder="example.com" required></label>
+      <p class="error" id="editor-error" role="alert"></p>
+      <div class="row">
+        <button type="button" class="quiet" id="editor-close">Done</button>
+        <button type="submit">Add shortcut</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="scenery.js"></script>
+  <script src="snow.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

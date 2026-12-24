@@ -1,0 +1,221 @@
+@font-face { font-family: "Fredoka"; src: url("fonts/fredoka.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("fonts/nunito.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+
+/* The colors below are set by app.js for each time of day (see scenery.js). */
+:root {
+  --ink: #f2f8ff;
+  --shadow: rgba(3, 9, 28, .65);
+  --panel: rgba(13, 28, 60, .76);
+  --field: #eef6ff;
+  --soft: #b3c8e2;
+  --edge: rgba(190, 218, 255, .3);
+  --snow: #f6faff;
+  --shade: #7f9fca;
+  --line: #ffffff;
+  --berry: #c8323c;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  overflow: hidden;
+  color: var(--ink);
+  background: #0c1c40;
+  font: 600 1rem/1.4 "Nunito", system-ui, sans-serif;
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+/* ---------- View ---------- */
+.scene, #snow-front { position: fixed; inset: 0; pointer-events: none; }
+.scene { z-index: 0; overflow: hidden; }
+.scene canvas { position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); will-change: transform; }
+.scene #snow-back { inset: 0; width: 100%; height: 100%; }
+.scene #aurora { height: 72%; filter: blur(9px); mix-blend-mode: screen; opacity: .85; }
+#snow-front { z-index: 2; width: 100%; height: 100%; }
+
+/* ---------- Top bar ---------- */
+.bar, main { position: relative; z-index: 1; }
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 76px;
+  padding: 16px 20px;
+}
+.hint { margin: 0; text-shadow: 0 1px 8px var(--shadow); transition: opacity .6s; }
+.hint.done { opacity: 0; }
+
+.tools { display: flex; gap: 6px; margin-left: auto; }
+.tools button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 14px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px var(--shadow);
+}
+.tools button:hover { color: var(--field); background: var(--panel); border-color: var(--edge); text-shadow: none; }
+#snow-toggle[aria-pressed="false"] { opacity: .6; }
+
+svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Middle ---------- */
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(680px, 100%);
+  margin: 0 auto;
+  padding: clamp(4px, 5vh, 56px) 20px 0;
+}
+
+h1 {
+  margin: 0;
+  font: 500 clamp(5rem, 17vh, 9rem)/1 "Fredoka", "Nunito", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+  text-shadow: 0 4px 34px var(--shadow);
+}
+.date { text-align: center; margin: 8px 0 clamp(44px, 8vh, 78px); font-size: 1.15rem; text-shadow: 0 1px 10px var(--shadow); }
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 62px;
+  padding: 0 7px 0 22px;
+  color: var(--field);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  box-shadow: 0 14px 44px -12px var(--shadow);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.search:focus-within { border-color: var(--field); }
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  outline: 0;
+  font-size: 1.12rem;
+}
+.search input::placeholder { color: var(--soft); opacity: 1; }
+.search button {
+  height: 48px;
+  padding: 0 20px;
+  color: #fff;
+  background: var(--berry);
+  border: 0;
+  border-radius: 18px;
+  font-weight: 700;
+}
+.search button:hover { background: #ae2731; }
+
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 12px; margin-top: 46px; }
+.links a, .links button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 18px;
+  color: var(--field);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  text-decoration: none;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.links button { padding: 0 12px; }
+.links a:hover, .links button:hover { border-color: var(--field); }
+
+/* ---------- Credit, just above the snow on the ground ---------- */
+.credit {
+  position: fixed;
+  z-index: 1;
+  bottom: 50px;
+  left: 50%;
+  padding: 5px 14px;
+  color: var(--field);
+  background: var(--panel);
+  border-radius: 16px;
+  font-size: .875rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+@media (max-height: 560px) { .credit { display: none; } }
+
+/* ---------- Shortcut editor ---------- */
+dialog {
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 24px;
+  color: #12304d;
+  background: #fbfdff;
+  border: 0;
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgba(4, 12, 34, .5);
+}
+dialog::backdrop { background: rgba(5, 12, 32, .55); }
+dialog h2 { margin: 0 0 12px; font: 500 1.6rem/1.1 "Fredoka", "Nunito", sans-serif; }
+dialog ul { margin: 0 0 18px; padding: 0; list-style: none; }
+dialog li { display: flex; align-items: center; justify-content: space-between; min-height: 44px; border-bottom: 1px solid #d8e4f0; }
+dialog label { display: block; margin-bottom: 12px; }
+dialog input { display: block; width: 100%; height: 46px; margin-top: 4px; padding: 0 14px; background: #fff; border: 1px solid #8aa5c0; border-radius: 13px; }
+dialog button { height: 44px; padding: 0 18px; color: #fff; background: var(--berry); border: 0; border-radius: 14px; font-weight: 700; }
+dialog li button, dialog .quiet { color: #12304d; background: none; }
+dialog li button { padding: 0 6px; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.row { display: flex; justify-content: flex-end; gap: 8px; }
+.error { margin: 0 0 10px; color: #a51e29; }
+.error:empty { display: none; }
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+dialog :focus-visible { outline-color: #12304d; }
+.search input:focus-visible { outline: 0; }
+
+/* ---------- Set by snow.js while the pointer is on snow ---------- */
+.snow-hover, .snow-hover * { cursor: grab !important; }
+.snow-holding, .snow-holding * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .hint { display: none; }
+  .bar { padding: 10px 12px; }
+  .tools button { padding: 0 11px; }
+  h1 { font-size: clamp(4.5rem, 25vw, 7rem); }
+  .search button { padding: 0 16px; }
+}
+@media (max-width: 520px) { #hello { display: none; } .date { margin-bottom: 100px; } }
+@media (max-width: 420px) { .tools #build span, .tools #snow-toggle span { display: none; } }
+@media (max-height: 620px) {
+  h1 { font-size: 4.4rem; }
+  .date { margin-bottom: 40px; }
+  .links { margin-top: 38px; }
+}

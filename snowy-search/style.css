@@ -1,0 +1,188 @@
+/* ---------- Colors. snow.js reads the --snow-* values for the canvas. ---------- */
+:root {
+  color-scheme: light;
+  --sky-top: #a9c4dc;
+  --sky-bottom: #dde9f3;
+  --ink: #17283b;
+  --ink-soft: #3d5570;
+  --panel: #f6fafd;
+  --panel-line: #b4c9dc;
+  --accent: #b3372f;
+  --accent-ink: #ffffff;
+  --snow: #ffffff;
+  --snow-shade: #9ab8d4;
+  --snow-line: #5f88ad;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --sky-top: #0d1628;
+  --sky-bottom: #2b3f5e;
+  --ink: #eaf1f9;
+  --ink-soft: #b3c4d8;
+  --panel: #1b2940;
+  --panel-line: #3b506f;
+  --accent: #d9584b;
+  --accent-ink: #14090a;
+  --snow: #f3f8fd;
+  --snow-shade: #8ca8c6;
+  --snow-line: #ffffff;
+}
+
+/* ---------- Page ---------- */
+* { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--ink);
+  background: linear-gradient(var(--sky-top), var(--sky-bottom)) fixed;
+  font: 400 1rem/1.5 ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+
+/* The canvases never take clicks. snow.js checks the pointer itself. */
+#snow-back, #snow-front {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#snow-back  { z-index: 0; }
+#snow-front { z-index: 2; }
+
+.bar, .stage { position: relative; z-index: 1; }
+
+.bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px;
+}
+
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(720px, 100%);
+  margin: 0 auto;
+  padding: 0 20px 14vh;
+}
+
+h1 {
+  margin: 0 0 76px;
+  font-size: clamp(2rem, 5vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Prompt box ---------- */
+.prompt {
+  padding: 18px 16px 12px 20px;
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: 20px;
+}
+
+.prompt textarea {
+  display: block;
+  width: 100%;
+  max-height: 200px;
+  padding: 0;
+  resize: none;
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  font-size: 1.06rem;
+}
+.prompt textarea::placeholder { color: var(--ink-soft); opacity: 1; }
+.prompt:focus-within { border-color: var(--ink-soft); }
+
+.prompt-row { display: flex; justify-content: flex-end; }
+
+.send {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.hint { margin: 18px 4px 0; color: var(--ink-soft); font-size: 0.95rem; }
+
+.hint button {
+  padding: 4px 2px;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Sits just above the deepest snow on the ground. */
+.credit {
+  position: fixed;
+  z-index: 1;
+  right: 0;
+  bottom: 58px;
+  left: 0;
+  color: var(--ink);
+  font-size: 0.9rem;
+  text-align: center;
+}
+@media (max-height: 480px) { .credit { display: none; } }
+
+/* ---------- Buttons ---------- */
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--ink);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.icon-btn:hover { border-color: var(--ink-soft); }
+#snow-toggle[aria-pressed="false"] { opacity: 0.55; }
+
+svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.prompt textarea:focus-visible { outline: 0; }
+
+/* ---------- Set by snow.js while the pointer is on snow ---------- */
+.snow-hover, .snow-hover * { cursor: grab !important; }
+.snow-holding, .snow-holding * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
